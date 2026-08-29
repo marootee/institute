@@ -1,0 +1,6488 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta
+    name="description"
+    content="Asteria Academy — focused preparation, expert mentorship and a smarter path to your academic goals."
+>
+
+<meta name="theme-color" content="#0b1420">
+
+<title>Asteria Academy | Learn With Purpose</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+>
+
+<style>
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root {
+    --ink: #0b1420;
+    --ink-soft: #152334;
+    --cream: #f5f1e8;
+    --paper: #fffdf8;
+
+    --gold: #c9a45c;
+    --gold-light: #e3ca8e;
+
+    --muted: #687381;
+    --line: rgba(11, 20, 32, .11);
+
+    --white: #ffffff;
+    --white-line: rgba(255,255,255,.14);
+
+    --success: #45b779;
+
+    --display: "Manrope", sans-serif;
+    --serif: "Playfair Display", serif;
+    --body: "DM Sans", sans-serif;
+
+    --container: 1180px;
+
+    --shadow-sm:
+        0 10px 30px rgba(11,20,32,.07);
+
+    --shadow-lg:
+        0 25px 70px rgba(11,20,32,.14);
+
+    --ease:
+        cubic-bezier(.22,.61,.36,1);
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--ink);
+
+    font-family: var(--body);
+    line-height: 1.6;
+
+    overflow-x: hidden;
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+img {
+    width: 100%;
+    display: block;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    border: 0;
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--ink);
+}
+
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+.container {
+    width: min(
+        calc(100% - 48px),
+        var(--container)
+    );
+
+    margin-inline: auto;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--gold);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+.eyebrow::before {
+    content: "";
+
+    width: 28px;
+    height: 1px;
+
+    background: currentColor;
+}
+
+.section {
+    position: relative;
+    padding: 120px 0;
+}
+
+.section-head {
+    max-width: 720px;
+    margin-bottom: 56px;
+}
+
+.section-title {
+    margin-top: 14px;
+
+    font-family: var(--display);
+    font-size: clamp(34px, 5vw, 62px);
+    font-weight: 800;
+
+    letter-spacing: -.055em;
+    line-height: .98;
+}
+
+.section-description {
+    margin-top: 22px;
+
+    max-width: 650px;
+
+    color: var(--muted);
+
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.serif {
+    font-family: var(--serif);
+    font-weight: 600;
+}
+
+.gold-text {
+    color: var(--gold);
+}
+
+
+/* =========================================================
+   PRELOADER
+========================================================= */
+
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--ink);
+
+    transition:
+        opacity .7s var(--ease),
+        visibility .7s var(--ease);
+}
+
+.preloader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-inner {
+    text-align: center;
+}
+
+.loader-mark {
+    width: 55px;
+    height: 55px;
+
+    margin: auto auto 20px;
+
+    border: 1px solid rgba(255,255,255,.2);
+    border-top-color: var(--gold);
+
+    border-radius: 50%;
+
+    animation: spin 1s linear infinite;
+}
+
+.loader-name {
+    color: white;
+
+    font-family: var(--display);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    z-index: 2000;
+
+    transition:
+        background .35s var(--ease),
+        transform .4s var(--ease),
+        box-shadow .35s var(--ease);
+}
+
+.navbar.scrolled {
+    background: rgba(11,20,32,.91);
+
+    backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,.14);
+}
+
+.nav-inner {
+    height: 86px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    color: white;
+}
+
+.brand-symbol {
+    width: 36px;
+    height: 36px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(255,255,255,.55);
+
+    transform: rotate(45deg);
+}
+
+.brand-symbol span {
+    width: 12px;
+    height: 12px;
+
+    background: var(--gold);
+
+    transform: rotate(-45deg);
+}
+
+.brand-copy strong {
+    display: block;
+
+    font-family: var(--display);
+
+    font-size: 15px;
+    font-weight: 800;
+
+    letter-spacing: .09em;
+}
+
+.brand-copy small {
+    display: block;
+
+    color: rgba(255,255,255,.52);
+
+    margin-top: 1px;
+
+    font-size: 8px;
+    font-weight: 700;
+
+    letter-spacing: .22em;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+
+    gap: 34px;
+}
+
+.nav-links a {
+    position: relative;
+
+    color: rgba(255,255,255,.74);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition:
+        color .3s ease;
+}
+
+.nav-links a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -8px;
+
+    width: 0;
+    height: 1px;
+
+    background: var(--gold);
+
+    transition:
+        width .35s var(--ease);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: white;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.nav-action {
+    padding: 13px 18px;
+
+    color: var(--ink) !important;
+    background: var(--gold);
+
+    border-radius: 5px;
+
+    font-size: 11px !important;
+    font-weight: 800 !important;
+
+    letter-spacing: .08em;
+    text-transform: uppercase;
+
+    transition:
+        transform .3s var(--ease),
+        background .3s ease;
+}
+
+.nav-action:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+.nav-action::after {
+    display: none;
+}
+
+.menu-toggle {
+    display: none;
+
+    position: relative;
+
+    width: 44px;
+    height: 44px;
+
+    background: transparent;
+}
+
+.menu-toggle span,
+.menu-toggle::before,
+.menu-toggle::after {
+    content: "";
+
+    position: absolute;
+
+    left: 11px;
+
+    width: 22px;
+    height: 1px;
+
+    background: white;
+
+    transition:
+        transform .35s var(--ease),
+        top .35s var(--ease);
+}
+
+.menu-toggle::before {
+    top: 15px;
+}
+
+.menu-toggle span {
+    top: 21px;
+}
+
+.menu-toggle::after {
+    top: 27px;
+}
+
+.menu-toggle.open::before {
+    top: 21px;
+    transform: rotate(45deg);
+}
+
+.menu-toggle.open span {
+    opacity: 0;
+}
+
+.menu-toggle.open::after {
+    top: 21px;
+    transform: rotate(-45deg);
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+    min-height: 100svh;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    color: white;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7,14,23,.96) 0%,
+            rgba(7,14,23,.81) 48%,
+            rgba(7,14,23,.35) 100%
+        ),
+        url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2200&q=88")
+        center/cover no-repeat;
+}
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 72% 42%,
+            rgba(201,164,92,.16),
+            transparent 28%
+        );
+
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 180px;
+
+    background:
+        linear-gradient(
+            to top,
+            var(--cream),
+            transparent
+        );
+
+    opacity: .95;
+
+    z-index: -1;
+}
+
+.hero-grid {
+    min-height: 100svh;
+
+    display: grid;
+
+    grid-template-columns:
+        1.15fr .85fr;
+
+    align-items: center;
+
+    gap: 80px;
+
+    padding-top: 90px;
+}
+
+.hero-content {
+    max-width: 770px;
+}
+
+.hero-kicker {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 26px;
+
+    color: var(--gold-light);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+.hero-kicker span {
+    display: block;
+
+    width: 40px;
+    height: 1px;
+
+    background: var(--gold);
+}
+
+.hero h1 {
+    font-family: var(--display);
+
+    font-size:
+        clamp(55px, 7.8vw, 100px);
+
+    font-weight: 800;
+
+    line-height: .9;
+    letter-spacing: -.075em;
+}
+
+.hero h1 em {
+    display: block;
+
+    color: var(--gold);
+
+    font-family: var(--serif);
+
+    font-weight: 600;
+    font-style: normal;
+
+    letter-spacing: -.055em;
+}
+
+.hero-description {
+    margin-top: 30px;
+
+    max-width: 620px;
+
+    color: rgba(255,255,255,.71);
+
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    margin-top: 38px;
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.btn {
+    min-height: 52px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 0 21px;
+
+    border: 1px solid transparent;
+
+    border-radius: 5px;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: .1em;
+    text-transform: uppercase;
+
+    transition:
+        transform .35s var(--ease),
+        background .35s ease,
+        border-color .35s ease,
+        color .35s ease,
+        box-shadow .35s ease;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+.btn-primary {
+    color: var(--ink);
+
+    background: var(--gold);
+
+    box-shadow:
+        0 12px 32px rgba(201,164,92,.18);
+}
+
+.btn-primary:hover {
+    background: var(--gold-light);
+
+    box-shadow:
+        0 18px 40px rgba(201,164,92,.25);
+}
+
+.btn-outline {
+    color: white;
+
+    border-color: rgba(255,255,255,.25);
+
+    background: rgba(255,255,255,.03);
+
+    backdrop-filter: blur(8px);
+}
+
+.btn-outline:hover {
+    background: rgba(255,255,255,.09);
+
+    border-color: rgba(255,255,255,.48);
+}
+
+.btn-arrow {
+    font-size: 17px;
+    line-height: 1;
+}
+
+.hero-trust {
+    margin-top: 64px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+}
+
+.avatar-stack {
+    display: flex;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+
+    display: grid;
+    place-items: center;
+
+    margin-left: -8px;
+
+    border: 2px solid var(--ink);
+
+    border-radius: 50%;
+
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.avatar:first-child {
+    margin-left: 0;
+}
+
+.avatar.one {
+    background:
+        url("https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80")
+        center/cover;
+}
+
+.avatar.two {
+    background:
+        url("https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80")
+        center/cover;
+}
+
+.avatar.three {
+    background:
+        url("https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80")
+        center/cover;
+}
+
+.avatar.four {
+    background:
+        url("https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=150&q=80")
+        center/cover;
+}
+
+.trust-copy {
+    color: rgba(255,255,255,.58);
+
+    font-size: 12px;
+}
+
+.trust-copy strong {
+    display: block;
+
+    margin-bottom: 2px;
+
+    color: white;
+
+    font-size: 13px;
+}
+
+.hero-side {
+    position: relative;
+
+    min-height: 540px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+.hero-card {
+    width: 330px;
+
+    padding: 27px;
+
+    background: rgba(15,28,43,.72);
+
+    border: 1px solid rgba(255,255,255,.12);
+
+    backdrop-filter: blur(18px);
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 35px 80px rgba(0,0,0,.25);
+
+    animation:
+        floatCard 5s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.hero-card-top {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid var(--white-line);
+}
+
+.hero-card-top small {
+    color: rgba(255,255,255,.55);
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.live-badge {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    color: #8ed7aa;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+
+    background: var(--success);
+
+    border-radius: 50%;
+
+    animation: pulse 1.7s infinite;
+}
+
+@keyframes pulse {
+    0%,100% {
+        box-shadow: 0 0 0 0 rgba(69,183,121,.25);
+    }
+
+    50% {
+        box-shadow: 0 0 0 7px rgba(69,183,121,0);
+    }
+}
+
+.hero-card h3 {
+    margin: 22px 0 8px;
+
+    font-family: var(--display);
+
+    color: white;
+
+    font-size: 23px;
+
+    line-height: 1.15;
+    letter-spacing: -.04em;
+}
+
+.hero-card p {
+    color: rgba(255,255,255,.55);
+
+    font-size: 12px;
+}
+
+.mini-progress {
+    margin-top: 23px;
+}
+
+.mini-progress-top {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 8px;
+
+    color: rgba(255,255,255,.5);
+
+    font-size: 9px;
+
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.progress-track {
+    height: 4px;
+
+    overflow: hidden;
+
+    background: rgba(255,255,255,.09);
+
+    border-radius: 100px;
+}
+
+.progress-fill {
+    width: 82%;
+    height: 100%;
+
+    background: var(--gold);
+
+    border-radius: inherit;
+}
+
+.hero-scroll {
+    position: absolute;
+
+    left: 50%;
+    bottom: 32px;
+
+    transform: translateX(-50%);
+
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+
+    color: rgba(255,255,255,.48);
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+.scroll-line {
+    width: 1px;
+    height: 42px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            var(--gold),
+            transparent
+        );
+
+    animation:
+        scrollline 1.7s infinite;
+}
+
+@keyframes scrollline {
+    0% {
+        opacity: 0;
+        transform: scaleY(.3);
+        transform-origin: top;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: scaleY(1);
+        transform-origin: top;
+    }
+}
+
+
+/* =========================================================
+   TICKER
+========================================================= */
+
+.ticker {
+    overflow: hidden;
+
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+
+    background: var(--paper);
+}
+
+.ticker-track {
+    width: max-content;
+
+    display: flex;
+    align-items: center;
+
+    animation:
+        marquee 30s linear infinite;
+}
+
+.ticker-item {
+    display: flex;
+
+    align-items: center;
+    gap: 28px;
+
+    padding: 18px 28px;
+
+    color: #7b8288;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: .18em;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+.ticker-item i {
+    width: 5px;
+    height: 5px;
+
+    display: block;
+
+    background: var(--gold);
+
+    border-radius: 50%;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.stats {
+    background: var(--paper);
+
+    border-bottom: 1px solid var(--line);
+}
+
+.stats-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+}
+
+.stat {
+    padding: 46px 32px;
+
+    border-right: 1px solid var(--line);
+}
+
+.stat:first-child {
+    border-left: 1px solid var(--line);
+}
+
+.stat-number {
+    color: var(--ink);
+
+    font-family: var(--display);
+
+    font-size:
+        clamp(36px,4vw,58px);
+
+    font-weight: 800;
+
+    letter-spacing: -.06em;
+    line-height: 1;
+}
+
+.stat-number span {
+    color: var(--gold);
+}
+
+.stat-label {
+    margin-top: 10px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   ABOUT
+========================================================= */
+
+.about {
+    background: var(--cream);
+}
+
+.about-grid {
+    display: grid;
+
+    grid-template-columns:
+        .85fr 1.15fr;
+
+    gap: 100px;
+
+    align-items: center;
+}
+
+.about-visual {
+    position: relative;
+
+    max-width: 500px;
+}
+
+.about-main-image {
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 8px;
+
+    box-shadow: var(--shadow-lg);
+}
+
+.about-main-image img {
+    aspect-ratio: 4/5;
+
+    object-fit: cover;
+
+    transition:
+        transform 1.2s var(--ease);
+}
+
+.about-main-image:hover img {
+    transform: scale(1.04);
+}
+
+.about-main-image::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(7,14,23,.32),
+            transparent 42%
+        );
+}
+
+.about-float {
+    position: absolute;
+
+    right: -48px;
+    bottom: 42px;
+
+    width: 180px;
+
+    padding: 22px;
+
+    background: var(--ink);
+
+    color: white;
+
+    border-radius: 7px;
+
+    box-shadow:
+        0 25px 50px rgba(11,20,32,.2);
+
+    z-index: 2;
+}
+
+.about-float-number {
+    color: var(--gold);
+
+    font-family: var(--display);
+
+    font-size: 43px;
+    font-weight: 800;
+
+    letter-spacing: -.06em;
+
+    line-height: 1;
+}
+
+.about-float p {
+    margin-top: 8px;
+
+    color: rgba(255,255,255,.58);
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.about-copy .section-head {
+    margin-bottom: 0;
+}
+
+.about-copy h2 {
+    font-size:
+        clamp(37px,5vw,64px);
+}
+
+.about-points {
+    margin-top: 40px;
+
+    display: grid;
+    gap: 22px;
+}
+
+.about-point {
+    display: grid;
+
+    grid-template-columns:
+        46px 1fr;
+
+    gap: 17px;
+
+    align-items: start;
+}
+
+.point-icon {
+    width: 46px;
+    height: 46px;
+
+    display: grid;
+    place-items: center;
+
+    background: rgba(201,164,92,.13);
+
+    border: 1px solid rgba(201,164,92,.22);
+
+    color: var(--gold);
+
+    border-radius: 50%;
+
+    font-size: 15px;
+}
+
+.about-point h4 {
+    font-family: var(--display);
+
+    font-size: 15px;
+}
+
+.about-point p {
+    margin-top: 4px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   PHILOSOPHY
+========================================================= */
+
+.philosophy {
+    position: relative;
+
+    padding: 115px 0;
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(6,14,23,.98),
+            rgba(13,29,43,.92)
+        ),
+        url("https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=2200&q=88")
+        center/cover;
+
+    color: white;
+
+    overflow: hidden;
+}
+
+.philosophy::before {
+    content: "";
+
+    position: absolute;
+
+    width: 480px;
+    height: 480px;
+
+    right: -120px;
+    top: -240px;
+
+    background: rgba(201,164,92,.12);
+
+    border-radius: 50%;
+}
+
+.philosophy-inner {
+    position: relative;
+
+    z-index: 1;
+
+    display: grid;
+
+    grid-template-columns:
+        .7fr 1.3fr;
+
+    gap: 110px;
+
+    align-items: end;
+}
+
+.philosophy-quote {
+    font-family: var(--serif);
+
+    font-size:
+        clamp(38px,5vw,67px);
+
+    line-height: 1.02;
+
+    letter-spacing: -.045em;
+}
+
+.philosophy-quote em {
+    color: var(--gold);
+
+    font-style: normal;
+}
+
+.philosophy-copy {
+    max-width: 650px;
+}
+
+.philosophy-copy p {
+    color: rgba(255,255,255,.61);
+
+    font-size: 17px;
+    line-height: 1.85;
+}
+
+.philosophy-signature {
+    margin-top: 34px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+}
+
+.signature-line {
+    width: 36px;
+    height: 1px;
+
+    background: var(--gold);
+}
+
+.philosophy-signature span {
+    color: rgba(255,255,255,.62);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   COURSES
+========================================================= */
+
+.courses {
+    background: var(--paper);
+}
+
+.course-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap: 20px;
+}
+
+.course-card {
+    position: relative;
+
+    padding: 35px;
+
+    min-height: 420px;
+
+    display: flex;
+    flex-direction: column;
+
+    border: 1px solid var(--line);
+
+    background: var(--paper);
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    transition:
+        transform .5s var(--ease),
+        box-shadow .5s var(--ease),
+        border-color .5s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-9px);
+
+    border-color:
+        rgba(201,164,92,.4);
+
+    box-shadow: var(--shadow-lg);
+}
+
+.course-number {
+    color: rgba(11,20,32,.18);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: .15em;
+}
+
+.course-icon {
+    width: 62px;
+    height: 62px;
+
+    display: grid;
+    place-items: center;
+
+    margin: 40px 0 28px;
+
+    background: var(--ink);
+
+    color: var(--gold);
+
+    border-radius: 50%;
+
+    font-size: 20px;
+
+    transition:
+        transform .5s var(--ease);
+}
+
+.course-card:hover .course-icon {
+    transform:
+        rotate(8deg)
+        scale(1.06);
+}
+
+.course-card h3 {
+    font-family: var(--display);
+
+    font-size: 25px;
+    font-weight: 800;
+
+    letter-spacing: -.045em;
+    line-height: 1.08;
+}
+
+.course-card p {
+    margin-top: 13px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.75;
+}
+
+.course-meta {
+    margin-top: auto;
+
+    padding-top: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-top: 1px solid var(--line);
+}
+
+.course-meta span {
+    color: #858c92;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: .11em;
+    text-transform: uppercase;
+}
+
+.course-link {
+    width: 36px;
+    height: 36px;
+
+    display: grid;
+    place-items: center;
+
+    background: #f1ede3;
+
+    color: var(--ink);
+
+    border-radius: 50%;
+
+    transition:
+        background .3s ease,
+        transform .3s ease;
+}
+
+.course-card:hover .course-link {
+    background: var(--gold);
+
+    transform:
+        translateX(4px);
+}
+
+.course-badge {
+    position: absolute;
+
+    top: 22px;
+    right: 22px;
+
+    padding: 5px 8px;
+
+    background:
+        rgba(201,164,92,.13);
+
+    color: #947533;
+
+    border-radius: 4px;
+
+    font-size: 8px;
+    font-weight: 800;
+
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   RESULTS
+========================================================= */
+
+.results {
+    background: var(--ink);
+
+    color: white;
+
+    overflow: hidden;
+}
+
+.results .section-description {
+    color: rgba(255,255,255,.52);
+}
+
+.results-grid {
+    display: grid;
+
+    grid-template-columns:
+        .9fr 1.1fr;
+
+    gap: 80px;
+
+    align-items: start;
+}
+
+.result-showcase {
+    position: relative;
+
+    min-height: 530px;
+
+    padding: 35px;
+
+    border: 1px solid var(--white-line);
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.055),
+            rgba(255,255,255,.015)
+        );
+}
+
+.result-showcase::before {
+    content: "";
+
+    position: absolute;
+
+    right: -100px;
+    bottom: -100px;
+
+    width: 360px;
+    height: 360px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(201,164,92,.25);
+
+    box-shadow:
+        0 0 0 45px rgba(201,164,92,.025),
+        0 0 0 90px rgba(201,164,92,.018);
+}
+
+.result-label {
+    color: var(--gold);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: .17em;
+    text-transform: uppercase;
+}
+
+.result-big {
+    margin-top: 90px;
+
+    font-family: var(--display);
+
+    font-size:
+        clamp(72px,9vw,115px);
+
+    font-weight: 800;
+
+    letter-spacing: -.09em;
+    line-height: .8;
+}
+
+.result-big span {
+    color: var(--gold);
+}
+
+.result-small {
+    margin-top: 18px;
+
+    color: rgba(255,255,255,.51);
+
+    font-size: 12px;
+}
+
+.result-student {
+    position: absolute;
+
+    left: 35px;
+    bottom: 35px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+}
+
+.result-person {
+    width: 51px;
+    height: 51px;
+
+    overflow: hidden;
+
+    border-radius: 50%;
+
+    border: 2px solid rgba(201,164,92,.5);
+}
+
+.result-person img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.result-student strong {
+    display: block;
+
+    font-family: var(--display);
+
+    font-size: 14px;
+}
+
+.result-student span {
+    color: rgba(255,255,255,.45);
+
+    font-size: 10px;
+}
+
+.result-list {
+    display: grid;
+}
+
+.result-row {
+    display: grid;
+
+    grid-template-columns:
+        80px 1fr auto;
+
+    align-items: center;
+
+    min-height: 100px;
+
+    gap: 20px;
+
+    border-bottom:
+        1px solid var(--white-line);
+}
+
+.result-row:first-child {
+    border-top:
+        1px solid var(--white-line);
+}
+
+.rank {
+    color: var(--gold);
+
+    font-family: var(--display);
+
+    font-size: 23px;
+    font-weight: 800;
+
+    letter-spacing: -.04em;
+}
+
+.student-name {
+    font-family: var(--display);
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.student-exam {
+    margin-top: 3px;
+
+    color: rgba(255,255,255,.42);
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.student-score {
+    color: rgba(255,255,255,.7);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.result-footnote {
+    margin-top: 26px;
+
+    color: rgba(255,255,255,.35);
+
+    font-size: 10px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   FACULTY
+========================================================= */
+
+.faculty {
+    background: var(--cream);
+}
+
+.faculty-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap: 20px;
+}
+
+.faculty-card {
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 8px;
+
+    background: var(--paper);
+
+    box-shadow:
+        0 6px 26px rgba(11,20,32,.05);
+
+    transition:
+        transform .5s var(--ease),
+        box-shadow .5s var(--ease);
+}
+
+.faculty-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow:
+        var(--shadow-lg);
+}
+
+.faculty-image {
+    overflow: hidden;
+
+    aspect-ratio: 4/4.5;
+}
+
+.faculty-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    filter: saturate(.82);
+
+    transition:
+        transform .8s var(--ease),
+        filter .8s ease;
+}
+
+.faculty-card:hover .faculty-image img {
+    transform: scale(1.06);
+
+    filter: saturate(1);
+}
+
+.faculty-info {
+    padding:
+        23px 25px 27px;
+}
+
+.faculty-info h3 {
+    font-family: var(--display);
+
+    font-size: 19px;
+
+    letter-spacing: -.03em;
+}
+
+.faculty-role {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--gold);
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.faculty-info p {
+    margin-top: 12px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.65;
+}
+
+.faculty-exp {
+    margin-top: 18px;
+
+    padding-top: 15px;
+
+    border-top: 1px solid var(--line);
+
+    color: #8b9197;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: .09em;
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   DIFFERENCE
+========================================================= */
+
+.difference {
+    background: var(--paper);
+}
+
+.difference-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    border-top:
+        1px solid var(--line);
+
+    border-bottom:
+        1px solid var(--line);
+}
+
+.difference-card {
+    padding: 38px 28px;
+
+    border-right:
+        1px solid var(--line);
+}
+
+.difference-card:last-child {
+    border-right: 0;
+}
+
+.difference-number {
+    color: rgba(11,20,32,.22);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: .15em;
+}
+
+.difference-icon {
+    margin-top: 40px;
+
+    color: var(--gold);
+
+    font-size: 22px;
+}
+
+.difference-card h3 {
+    margin-top: 20px;
+
+    font-family: var(--display);
+
+    font-size: 18px;
+
+    letter-spacing: -.025em;
+}
+
+.difference-card p {
+    margin-top: 10px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   TESTIMONIALS
+========================================================= */
+
+.testimonials {
+    background: #ede8dd;
+}
+
+.testimonial-shell {
+    position: relative;
+
+    max-width: 910px;
+
+    margin-inline: auto;
+}
+
+.testimonial-slide {
+    display: none;
+
+    animation:
+        testimonialIn .65s var(--ease);
+}
+
+.testimonial-slide.active {
+    display: block;
+}
+
+@keyframes testimonialIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.quote-mark {
+    color: var(--gold);
+
+    font-family: Georgia, serif;
+
+    font-size: 100px;
+
+    line-height: .65;
+
+    opacity: .75;
+}
+
+.testimonial-text {
+    margin-top: 16px;
+
+    font-family: var(--serif);
+
+    font-size:
+        clamp(28px,4vw,50px);
+
+    line-height: 1.12;
+
+    letter-spacing: -.035em;
+}
+
+.testimonial-person {
+    margin-top: 36px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+}
+
+.testimonial-avatar {
+    width: 49px;
+    height: 49px;
+
+    overflow: hidden;
+
+    border-radius: 50%;
+}
+
+.testimonial-avatar img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.testimonial-person strong {
+    display: block;
+
+    font-family: var(--display);
+
+    font-size: 13px;
+}
+
+.testimonial-person span {
+    display: block;
+
+    margin-top: 2px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+}
+
+.slider-controls {
+    margin-top: 50px;
+
+    display: flex;
+
+    gap: 9px;
+}
+
+.slider-btn {
+    width: 44px;
+    height: 44px;
+
+    display: grid;
+    place-items: center;
+
+    background: transparent;
+
+    border: 1px solid rgba(11,20,32,.18);
+
+    border-radius: 50%;
+
+    color: var(--ink);
+
+    transition:
+        background .3s ease,
+        color .3s ease,
+        border-color .3s ease,
+        transform .3s ease;
+}
+
+.slider-btn:hover {
+    background: var(--ink);
+
+    color: white;
+
+    border-color: var(--ink);
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   ADMISSIONS
+========================================================= */
+
+.admissions {
+    position: relative;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(6,14,23,.97),
+            rgba(15,30,44,.93)
+        ),
+        url("https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=2200&q=88")
+        center/cover;
+
+    overflow: hidden;
+}
+
+.admissions::after {
+    content: "";
+
+    position: absolute;
+
+    right: -130px;
+    top: 50%;
+
+    width: 500px;
+    height: 500px;
+
+    transform:
+        translateY(-50%);
+
+    border:
+        1px solid rgba(201,164,92,.16);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 70px rgba(201,164,92,.025),
+        0 0 0 140px rgba(201,164,92,.018);
+}
+
+.admission-grid {
+    position: relative;
+
+    z-index: 1;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 90px;
+
+    align-items: center;
+}
+
+.admissions .section-title {
+    font-size:
+        clamp(40px,5vw,70px);
+}
+
+.admissions .section-description {
+    color: rgba(255,255,255,.55);
+}
+
+.admission-form {
+    padding: 34px;
+
+    background: rgba(255,255,255,.06);
+
+    border: 1px solid var(--white-line);
+
+    border-radius: 9px;
+
+    backdrop-filter: blur(15px);
+}
+
+.form-row {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 12px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: rgba(255,255,255,.45);
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.form-control {
+    width: 100%;
+
+    height: 50px;
+
+    padding: 0 15px;
+
+    color: white;
+
+    background:
+        rgba(255,255,255,.06);
+
+    border:
+        1px solid rgba(255,255,255,.13);
+
+    border-radius: 5px;
+
+    outline: none;
+
+    transition:
+        border-color .3s ease,
+        background .3s ease;
+}
+
+.form-control::placeholder {
+    color: rgba(255,255,255,.28);
+}
+
+.form-control:focus {
+    border-color:
+        rgba(201,164,92,.7);
+
+    background:
+        rgba(255,255,255,.08);
+}
+
+select.form-control {
+    appearance: none;
+
+    background-image:
+        linear-gradient(
+            45deg,
+            transparent 50%,
+            white 50%
+        ),
+        linear-gradient(
+            135deg,
+            white 50%,
+            transparent 50%
+        );
+
+    background-position:
+        calc(100% - 17px) 21px,
+        calc(100% - 13px) 21px;
+
+    background-size:
+        4px 4px,
+        4px 4px;
+
+    background-repeat:
+        no-repeat;
+}
+
+select.form-control option {
+    color: var(--ink);
+}
+
+textarea.form-control {
+    height: 95px;
+
+    padding-top: 13px;
+    padding-bottom: 13px;
+
+    resize: vertical;
+}
+
+.form-submit {
+    width: 100%;
+
+    margin-top: 8px;
+}
+
+.form-note {
+    margin-top: 13px;
+
+    color: rgba(255,255,255,.32);
+
+    font-size: 9px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   FAQ
+========================================================= */
+
+.faq {
+    background: var(--cream);
+}
+
+.faq-grid {
+    max-width: 850px;
+
+    margin-inline: auto;
+}
+
+.faq-item {
+    border-top:
+        1px solid var(--line);
+}
+
+.faq-item:last-child {
+    border-bottom:
+        1px solid var(--line);
+}
+
+.faq-question {
+    width: 100%;
+
+    padding: 25px 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    text-align: left;
+
+    color: var(--ink);
+
+    background: transparent;
+}
+
+.faq-question span:first-child {
+    padding-right: 30px;
+
+    font-family: var(--display);
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.faq-plus {
+    width: 28px;
+    height: 28px;
+
+    flex: 0 0 28px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--line);
+
+    border-radius: 50%;
+
+    color: var(--muted);
+
+    font-size: 18px;
+
+    transition:
+        transform .35s var(--ease),
+        background .35s ease,
+        color .35s ease;
+}
+
+.faq-item.open .faq-plus {
+    transform: rotate(45deg);
+
+    background: var(--gold);
+
+    color: var(--ink);
+}
+
+.faq-answer {
+    max-height: 0;
+
+    overflow: hidden;
+
+    transition:
+        max-height .55s var(--ease);
+}
+
+.faq-answer-inner {
+    padding:
+        0 55px 27px 0;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+.contact {
+    padding: 90px 0;
+
+    background: var(--paper);
+}
+
+.contact-grid {
+    display: grid;
+
+    grid-template-columns:
+        1.2fr .8fr;
+
+    gap: 30px;
+}
+
+.contact-card {
+    padding: 40px;
+
+    background: var(--cream);
+
+    border: 1px solid var(--line);
+
+    border-radius: 8px;
+}
+
+.contact-card.dark {
+    background: var(--ink);
+
+    color: white;
+}
+
+.contact-card h3 {
+    font-family: var(--display);
+
+    font-size: 26px;
+
+    letter-spacing: -.04em;
+}
+
+.contact-card p {
+    margin-top: 12px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+.contact-card.dark p {
+    color: rgba(255,255,255,.52);
+}
+
+.contact-details {
+    margin-top: 30px;
+
+    display: grid;
+    gap: 17px;
+}
+
+.contact-detail {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+}
+
+.contact-detail-icon {
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--line);
+
+    border-radius: 50%;
+
+    font-size: 13px;
+}
+
+.contact-card.dark .contact-detail-icon {
+    border-color: var(--white-line);
+}
+
+.contact-detail div span {
+    display: block;
+
+    color: #92989d;
+
+    font-size: 8px;
+    font-weight: 800;
+
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.contact-detail div strong {
+    display: block;
+
+    margin-top: 1px;
+
+    font-family: var(--display);
+
+    font-size: 12px;
+}
+
+.contact-hours {
+    margin-top: 28px;
+
+    padding-top: 22px;
+
+    border-top: 1px solid var(--line);
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+}
+
+.contact-card.dark .contact-hours {
+    border-color: var(--white-line);
+}
+
+.contact-hours span {
+    color: var(--muted);
+
+    font-size: 10px;
+}
+
+.contact-card.dark .contact-hours span {
+    color: rgba(255,255,255,.4);
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+    background: #070f18;
+
+    color: white;
+
+    padding: 54px 0 28px;
+}
+
+.footer-top {
+    display: grid;
+
+    grid-template-columns:
+        1.3fr .7fr .7fr .8fr;
+
+    gap: 60px;
+
+    padding-bottom: 50px;
+
+    border-bottom:
+        1px solid rgba(255,255,255,.09);
+}
+
+.footer-brand p {
+    margin-top: 17px;
+
+    max-width: 330px;
+
+    color: rgba(255,255,255,.42);
+
+    font-size: 12px;
+
+    line-height: 1.75;
+}
+
+.footer-heading {
+    margin-bottom: 18px;
+
+    color: rgba(255,255,255,.4);
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.footer-links {
+    display: grid;
+    gap: 11px;
+}
+
+.footer-links a {
+    color: rgba(255,255,255,.68);
+
+    font-size: 11px;
+
+    transition:
+        color .25s ease,
+        transform .25s ease;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+
+    transform: translateX(3px);
+}
+
+.footer-bottom {
+    padding-top: 22px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    color: rgba(255,255,255,.29);
+
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   WHATSAPP
+========================================================= */
+
+.whatsapp {
+    position: fixed;
+
+    right: 22px;
+    bottom: 22px;
+
+    z-index: 1500;
+
+    width: 54px;
+    height: 54px;
+
+    display: grid;
+    place-items: center;
+
+    background: #1faf64;
+
+    color: white;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 12px 30px rgba(31,175,100,.25);
+
+    font-size: 23px;
+
+    transition:
+        transform .35s var(--ease);
+}
+
+.whatsapp:hover {
+    transform:
+        translateY(-5px)
+        scale(1.05);
+}
+
+.whatsapp::before {
+    content: "";
+
+    position: absolute;
+
+    inset: -6px;
+
+    border:
+        1px solid rgba(31,175,100,.23);
+
+    border-radius: 50%;
+
+    animation:
+        waPulse 2s infinite;
+}
+
+@keyframes waPulse {
+    0% {
+        transform: scale(.8);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1.35);
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast {
+    position: fixed;
+
+    left: 50%;
+    bottom: 28px;
+
+    z-index: 4000;
+
+    transform:
+        translate(-50%,120px);
+
+    min-width: 280px;
+
+    padding: 14px 18px;
+
+    background: var(--ink);
+
+    color: white;
+
+    border:
+        1px solid rgba(255,255,255,.1);
+
+    border-radius: 7px;
+
+    box-shadow:
+        var(--shadow-lg);
+
+    opacity: 0;
+
+    transition:
+        transform .5s var(--ease),
+        opacity .5s var(--ease);
+}
+
+.toast.show {
+    transform:
+        translate(-50%,0);
+
+    opacity: 1;
+}
+
+.toast strong {
+    color: var(--gold);
+
+    font-size: 11px;
+}
+
+.toast p {
+    margin-top: 2px;
+
+    color: rgba(255,255,255,.55);
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   REPEATING SCROLL REVEAL
+========================================================= */
+
+.reveal {
+    opacity: 0;
+
+    transform:
+        translateY(32px);
+
+    transition:
+        opacity .9s var(--ease),
+        transform .9s var(--ease);
+}
+
+.reveal.visible {
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+.reveal-delay-1 {
+    transition-delay: .08s;
+}
+
+.reveal-delay-2 {
+    transition-delay: .16s;
+}
+
+.reveal-delay-3 {
+    transition-delay: .24s;
+}
+
+
+/* =========================================================
+   EXTRA ANIMATIONS
+========================================================= */
+
+.reveal-scale {
+    opacity: 0;
+
+    transform:
+        scale(.94);
+
+    transition:
+        opacity .9s var(--ease),
+        transform .9s var(--ease);
+}
+
+.reveal-scale.visible {
+    opacity: 1;
+
+    transform:
+        scale(1);
+}
+
+.reveal-left {
+    opacity: 0;
+
+    transform:
+        translateX(-35px);
+
+    transition:
+        opacity .9s var(--ease),
+        transform .9s var(--ease);
+}
+
+.reveal-left.visible {
+    opacity: 1;
+
+    transform:
+        translateX(0);
+}
+
+.reveal-right {
+    opacity: 0;
+
+    transform:
+        translateX(35px);
+
+    transition:
+        opacity .9s var(--ease),
+        transform .9s var(--ease);
+}
+
+.reveal-right.visible {
+    opacity: 1;
+
+    transform:
+        translateX(0);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1050px) {
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-side {
+        display: none;
+    }
+
+    .hero-content {
+        padding-bottom: 90px;
+    }
+
+    .about-grid {
+        grid-template-columns:
+            1fr 1fr;
+
+        gap: 60px;
+    }
+
+    .about-float {
+        right: -20px;
+    }
+
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .result-showcase {
+        min-height: 420px;
+    }
+
+    .footer-top {
+        grid-template-columns:
+            1fr 1fr;
+    }
+}
+
+
+@media (max-width: 800px) {
+
+    .container {
+        width:
+            min(
+                calc(100% - 34px),
+                var(--container)
+            );
+    }
+
+    .section {
+        padding: 85px 0;
+    }
+
+    .nav-inner {
+        height: 76px;
+    }
+
+    .nav-links {
+        position: fixed;
+
+        top: 0;
+        right: 0;
+
+        width: min(88vw,360px);
+        height: 100svh;
+
+        padding:
+            110px 32px 40px;
+
+        display: flex;
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 25px;
+
+        background: #09111b;
+
+        box-shadow:
+            -20px 0 50px rgba(0,0,0,.25);
+
+        transform:
+            translateX(100%);
+
+        transition:
+            transform .55s var(--ease);
+    }
+
+    .nav-links.open {
+        transform:
+            translateX(0);
+    }
+
+    .nav-links a {
+        font-size: 15px;
+    }
+
+    .nav-action {
+        width: 100%;
+
+        text-align: center;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero h1 {
+        font-size:
+            clamp(
+                52px,
+                15vw,
+                78px
+            );
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .hero-trust {
+        margin-top: 45px;
+    }
+
+    .stats-grid {
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+    .stat:nth-child(3) {
+        border-left:
+            1px solid var(--line);
+    }
+
+    .stat {
+        padding: 30px 22px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+
+        gap: 55px;
+    }
+
+    .about-visual {
+        max-width: 80%;
+    }
+
+    .philosophy-inner {
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+    }
+
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .course-card {
+        min-height: 350px;
+    }
+
+    .faculty-grid {
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+    .difference-grid {
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+    .difference-card:nth-child(2) {
+        border-right: 0;
+    }
+
+    .difference-card:nth-child(3),
+    .difference-card:nth-child(4) {
+        border-top:
+            1px solid var(--line);
+    }
+
+    .admission-grid {
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-top {
+        grid-template-columns:
+            1fr 1fr;
+
+        gap: 40px 25px;
+    }
+}
+
+
+@media (max-width: 560px) {
+
+    .hero {
+        background-position: 61% center;
+    }
+
+    .hero::before {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(7,14,23,.94),
+                rgba(7,14,23,.66)
+            );
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .hero-trust {
+        align-items: flex-start;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat {
+        border-left:
+            1px solid var(--line);
+
+        border-bottom:
+            1px solid var(--line);
+    }
+
+    .about-visual {
+        max-width: 90%;
+    }
+
+    .about-float {
+        right: -20px;
+
+        bottom: 25px;
+
+        width: 155px;
+    }
+
+    .about-float-number {
+        font-size: 35px;
+    }
+
+    .faculty-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .difference-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .difference-card,
+    .difference-card:nth-child(2),
+    .difference-card:nth-child(3),
+    .difference-card:nth-child(4) {
+        border-right: 0;
+
+        border-top:
+            1px solid var(--line);
+    }
+
+    .difference-card:first-child {
+        border-top: 0;
+    }
+
+    .result-showcase {
+        padding: 26px;
+
+        min-height: 390px;
+    }
+
+    .result-student {
+        left: 26px;
+        bottom: 26px;
+    }
+
+    .result-row {
+        grid-template-columns:
+            59px 1fr;
+
+        padding: 18px 0;
+    }
+
+    .student-score {
+        display: none;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+
+        gap: 0;
+    }
+
+    .admission-form {
+        padding: 23px;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .whatsapp {
+        right: 15px;
+        bottom: 15px;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration:
+            .01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            .01ms !important;
+    }
+
+    .reveal,
+    .reveal-scale,
+    .reveal-left,
+    .reveal-right {
+        opacity: 1;
+
+        transform: none;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     PRELOADER
+========================================================= -->
+
+<div class="preloader" id="preloader">
+
+    <div class="loader-inner">
+
+        <div class="loader-mark"></div>
+
+        <div class="loader-name">
+            Asteria Academy
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<header class="navbar" id="navbar">
+
+    <div class="container nav-inner">
+
+        <a href="#home" class="brand">
+
+            <div class="brand-symbol">
+                <span></span>
+            </div>
+
+            <div class="brand-copy">
+
+                <strong>
+                    ASTERIA
+                </strong>
+
+                <small>
+                    ACADEMY
+                </small>
+
+            </div>
+
+        </a>
+
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="#home" class="active">
+                Home
+            </a>
+
+            <a href="#about">
+                About
+            </a>
+
+            <a href="#courses">
+                Courses
+            </a>
+
+            <a href="#results">
+                Results
+            </a>
+
+            <a href="#faculty">
+                Faculty
+            </a>
+
+            <a href="#contact">
+                Contact
+            </a>
+
+            <a
+                href="#admissions"
+                class="nav-action"
+            >
+                Book a Counselling
+            </a>
+
+        </nav>
+
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+        >
+            <span></span>
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section
+    class="hero"
+    id="home"
+>
+
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+
+            <div class="hero-kicker reveal">
+
+                <span></span>
+
+                Focused preparation · Lasting confidence
+
+            </div>
+
+
+            <h1
+                class="reveal reveal-delay-1"
+            >
+
+                Build the
+
+                <em>
+                    future you
+                </em>
+
+                can be proud of.
+
+            </h1>
+
+
+            <p
+                class="hero-description reveal reveal-delay-2"
+            >
+
+                Asteria Academy combines rigorous academics,
+                experienced mentors and a focused learning
+                environment for students who want to move
+                beyond marks and build real confidence.
+
+            </p>
+
+
+            <div
+                class="hero-buttons reveal reveal-delay-3"
+            >
+
+                <a
+                    href="#courses"
+                    class="btn btn-primary"
+                >
+
+                    Explore Programs
+
+                    <span class="btn-arrow">
+                        ↗
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#admissions"
+                    class="btn btn-outline"
+                >
+
+                    Talk to a Counsellor
+
+                </a>
+
+            </div>
+
+
+            <div
+                class="hero-trust reveal reveal-delay-3"
+            >
+
+                <div class="avatar-stack">
+
+                    <div class="avatar one"></div>
+                    <div class="avatar two"></div>
+                    <div class="avatar three"></div>
+                    <div class="avatar four"></div>
+
+                </div>
+
+                <div class="trust-copy">
+
+                    <strong>
+                        Trusted by ambitious learners
+                    </strong>
+
+                    Personal mentoring · Small focused batches
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-side">
+
+            <div class="hero-card">
+
+                <div class="hero-card-top">
+
+                    <small>
+                        Current academic cycle
+                    </small>
+
+                    <div class="live-badge">
+
+                        <span class="live-dot"></span>
+
+                        Admissions open
+
+                    </div>
+
+                </div>
+
+
+                <h3>
+                    Your next chapter
+                    starts with one decision.
+                </h3>
+
+
+                <p>
+                    Build a stronger foundation,
+                    stay consistent and prepare
+                    with a plan.
+                </p>
+
+
+                <div class="mini-progress">
+
+                    <div class="mini-progress-top">
+
+                        <span>
+                            Learning journey
+                        </span>
+
+                        <span>
+                            82%
+                        </span>
+
+                    </div>
+
+
+                    <div class="progress-track">
+
+                        <div class="progress-fill"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <a
+        href="#about"
+        class="hero-scroll"
+    >
+
+        Scroll to explore
+
+        <span class="scroll-line"></span>
+
+    </a>
+
+</section>
+
+
+
+<!-- =========================================================
+     TICKER
+========================================================= -->
+
+<div class="ticker">
+
+    <div class="ticker-track">
+
+        <div class="ticker-item">
+            Experienced Mentors
+            <i></i>
+        </div>
+
+        <div class="ticker-item">
+            Small Batch Learning
+            <i></i>
+        </div>
+
+        <div class="ticker-item">
+            Regular Assessments
+            <i></i>
+        </div>
+
+        <div class="ticker-item">
+            Personal Mentorship
+            <i></i>
+        </div>
+
+        <div class="ticker-item">
+            Parent Progress Updates
+            <i></i>
+        </div>
+
+        <div class="ticker-item">
+            Focused Study Environment
+            <i></i>
+        </div>
+
+
+        <div class="ticker-item">
+            Experienced Mentors
+            <i></i>
+        </div>
+
+        <div class="ticker-item">
+            Small Batch Learning
+            <i></i>
+        </div>
+
+        <div class="ticker-item">
+            Regular Assessments
+            <i></i>
+        </div>
+
+        <div class="ticker-item">
+            Personal Mentorship
+            <i></i>
+        </div>
+
+        <div class="ticker-item">
+            Parent Progress Updates
+            <i></i>
+        </div>
+
+        <div class="ticker-item">
+            Focused Study Environment
+            <i></i>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     STATS
+========================================================= -->
+
+<section class="stats">
+
+    <div class="container stats-grid">
+
+
+        <div class="stat reveal">
+
+            <div
+                class="stat-number counter"
+                data-target="12"
+            >
+                0<span>+</span>
+            </div>
+
+            <div class="stat-label">
+                Years of teaching
+            </div>
+
+        </div>
+
+
+        <div
+            class="stat reveal reveal-delay-1"
+        >
+
+            <div
+                class="stat-number counter"
+                data-target="4800"
+            >
+                0<span>+</span>
+            </div>
+
+            <div class="stat-label">
+                Students mentored
+            </div>
+
+        </div>
+
+
+        <div
+            class="stat reveal reveal-delay-2"
+        >
+
+            <div
+                class="stat-number counter"
+                data-target="94"
+            >
+                0<span>%</span>
+            </div>
+
+            <div class="stat-label">
+                Students completing planned programs
+            </div>
+
+        </div>
+
+
+        <div
+            class="stat reveal reveal-delay-3"
+        >
+
+            <div
+                class="stat-number counter"
+                data-target="28"
+            >
+                0<span>+</span>
+            </div>
+
+            <div class="stat-label">
+                Expert educators
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     ABOUT
+========================================================= -->
+
+<section
+    class="section about"
+    id="about"
+>
+
+    <div class="container about-grid">
+
+
+        <div class="about-visual reveal-scale">
+
+            <div class="about-main-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=88"
+                    alt="Students studying in a classroom"
+                    loading="lazy"
+                >
+
+            </div>
+
+
+            <div class="about-float">
+
+                <div class="about-float-number">
+                    4.8/5
+                </div>
+
+                <p>
+                    Average learner satisfaction
+                    across recent internal feedback.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="about-copy reveal-right"
+        >
+
+            <div class="section-head">
+
+                <div class="eyebrow">
+                    The Asteria approach
+                </div>
+
+
+                <h2 class="section-title">
+
+                    Education should feel
+
+                    <span class="serif gold-text">
+                        personal.
+                    </span>
+
+                </h2>
+
+
+                <p class="section-description">
+
+                    We believe students do better when they
+                    understand what they are learning,
+                    know what to improve next and have a
+                    mentor who notices the difference.
+
+                </p>
+
+            </div>
+
+
+            <div class="about-points">
+
+
+                <div class="about-point reveal reveal-delay-1">
+
+                    <div class="point-icon">
+                        ◇
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Concept before complexity
+                        </h4>
+
+                        <p>
+                            Build fundamentals first, then
+                            move towards exam-level application
+                            and problem solving.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="about-point reveal reveal-delay-2">
+
+                    <div class="point-icon">
+                        ↗
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Mentorship that notices
+                        </h4>
+
+                        <p>
+                            Teachers track patterns,
+                            identify weak areas and help
+                            students build better routines.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="about-point reveal reveal-delay-3">
+
+                    <div class="point-icon">
+                        ◌
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Calm, focused classrooms
+                        </h4>
+
+                        <p>
+                            A disciplined environment with
+                            enough room for questions,
+                            discussion and individual attention.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     PHILOSOPHY
+========================================================= -->
+
+<section class="philosophy">
+
+    <div class="container philosophy-inner">
+
+
+        <div class="eyebrow reveal-left">
+            More than preparation
+        </div>
+
+
+        <div class="philosophy-copy reveal-right">
+
+            <div class="philosophy-quote">
+
+                “Confidence is not given.
+                It is built,
+                <em>one solved problem at a time.</em>”
+
+            </div>
+
+
+            <p style="margin-top:30px;">
+
+                Our classrooms are designed around consistency,
+                feedback and purposeful practice. The goal is
+                not to make students dependent on coaching —
+                it is to help them become independent learners.
+
+            </p>
+
+
+            <div class="philosophy-signature">
+
+                <div class="signature-line"></div>
+
+                <span>
+                    Academic philosophy
+                </span>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     COURSES
+========================================================= -->
+
+<section
+    class="section courses"
+    id="courses"
+>
+
+    <div class="container">
+
+
+        <div class="section-head reveal">
+
+            <div class="eyebrow">
+                Programs
+            </div>
+
+            <h2 class="section-title">
+
+                A path designed for
+
+                <span class="serif gold-text">
+                    your stage.
+                </span>
+
+            </h2>
+
+            <p class="section-description">
+
+                Choose a focused program based on where
+                you are now — and where you want to go next.
+
+            </p>
+
+        </div>
+
+
+        <div class="course-grid">
+
+
+            <article class="course-card reveal">
+
+                <span class="course-number">
+                    01 / FOUNDATION
+                </span>
+
+                <span class="course-badge">
+                    Grades 8–10
+                </span>
+
+                <div class="course-icon">
+                    ◉
+                </div>
+
+                <h3>
+                    Foundation &amp;
+                    Concept Building
+                </h3>
+
+                <p>
+                    Strengthen Mathematics, Science and
+                    English through concept-led lessons,
+                    practice and regular feedback.
+                </p>
+
+                <div class="course-meta">
+
+                    <span>
+                        2 sessions / week
+                    </span>
+
+                    <span class="course-link">
+                        ↗
+                    </span>
+
+                </div>
+
+            </article>
+
+
+            <article
+                class="course-card reveal reveal-delay-1"
+            >
+
+                <span class="course-number">
+                    02 / SENIOR SECONDARY
+                </span>
+
+                <span class="course-badge">
+                    Grades 11–12
+                </span>
+
+                <div class="course-icon">
+                    △
+                </div>
+
+                <h3>
+                    Science &amp;
+                    Competitive Preparation
+                </h3>
+
+                <p>
+                    Structured preparation for school
+                    academics alongside competitive-exam
+                    style practice and assessments.
+                </p>
+
+                <div class="course-meta">
+
+                    <span>
+                        4 sessions / week
+                    </span>
+
+                    <span class="course-link">
+                        ↗
+                    </span>
+
+                </div>
+
+            </article>
+
+
+            <article
+                class="course-card reveal reveal-delay-2"
+            >
+
+                <span class="course-number">
+                    03 / CAREER PROGRAM
+                </span>
+
+                <span class="course-badge">
+                    Target batches
+                </span>
+
+                <div class="course-icon">
+                    ◎
+                </div>
+
+                <h3>
+                    Focused Entrance
+                    Preparation
+                </h3>
+
+                <p>
+                    Intensive problem solving, mock tests,
+                    performance reviews and mentor-led
+                    study planning.
+                </p>
+
+                <div class="course-meta">
+
+                    <span>
+                        5 sessions / week
+                    </span>
+
+                    <span class="course-link">
+                        ↗
+                    </span>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     RESULTS
+========================================================= -->
+
+<section
+    class="section results"
+    id="results"
+>
+
+    <div class="container">
+
+
+        <div class="section-head reveal">
+
+            <div class="eyebrow">
+                Results &amp; milestones
+            </div>
+
+            <h2 class="section-title">
+
+                Progress worth
+
+                <span class="serif gold-text">
+                    remembering.
+                </span>
+
+            </h2>
+
+            <p class="section-description">
+
+                We celebrate outcomes — while remembering
+                that every number represents a student,
+                a family and a lot of quiet effort.
+
+            </p>
+
+        </div>
+
+
+        <div class="results-grid">
+
+
+            <div
+                class="result-showcase reveal-scale"
+            >
+
+                <div class="result-label">
+                    Featured milestone
+                </div>
+
+                <div class="result-big">
+                    98<span>.4</span>
+                </div>
+
+                <div class="result-small">
+                    Percentile achieved in a simulated
+                    entrance-style assessment
+                </div>
+
+
+                <div class="result-student">
+
+                    <div class="result-person">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?auto=format&fit=crop&w=150&q=80"
+                            alt="Student portrait"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Aarav Mehta
+                        </strong>
+
+                        <span>
+                            Asteria Senior Secondary Programme
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="result-list reveal-right"
+            >
+
+
+                <div class="result-row">
+
+                    <div class="rank">
+                        98.1
+                    </div>
+
+                    <div>
+
+                        <div class="student-name">
+                            Riya Sharma
+                        </div>
+
+                        <div class="student-exam">
+                            Engineering entrance preparation
+                        </div>
+
+                    </div>
+
+                    <div class="student-score">
+                        2026
+                    </div>
+
+                </div>
+
+
+                <div class="result-row">
+
+                    <div class="rank">
+                        97.6
+                    </div>
+
+                    <div>
+
+                        <div class="student-name">
+                            Kabir Jain
+                        </div>
+
+                        <div class="student-exam">
+                            Science aptitude assessment
+                        </div>
+
+                    </div>
+
+                    <div class="student-score">
+                        2026
+                    </div>
+
+                </div>
+
+
+                <div class="result-row">
+
+                    <div class="rank">
+                        97.2
+                    </div>
+
+                    <div>
+
+                        <div class="student-name">
+                            Ananya Rao
+                        </div>
+
+                        <div class="student-exam">
+                            Medical entrance preparation
+                        </div>
+
+                    </div>
+
+                    <div class="student-score">
+                        2026
+                    </div>
+
+                </div>
+
+
+                <div class="result-row">
+
+                    <div class="rank">
+                        96.9
+                    </div>
+
+                    <div>
+
+                        <div class="student-name">
+                            Vihaan Gupta
+                        </div>
+
+                        <div class="student-exam">
+                            Competitive foundation programme
+                        </div>
+
+                    </div>
+
+                    <div class="student-score">
+                        2026
+                    </div>
+
+                </div>
+
+
+                <div class="result-row">
+
+                    <div class="rank">
+                        96.4
+                    </div>
+
+                    <div>
+
+                        <div class="student-name">
+                            Myra Kapoor
+                        </div>
+
+                        <div class="student-exam">
+                            Senior secondary preparation
+                        </div>
+
+                    </div>
+
+                    <div class="student-score">
+                        2026
+                    </div>
+
+                </div>
+
+
+                <p class="result-footnote">
+
+                    *Sample website content.
+                    Replace all result figures with
+                    verified institute data before publishing.
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     FACULTY
+========================================================= -->
+
+<section
+    class="section faculty"
+    id="faculty"
+>
+
+    <div class="container">
+
+
+        <div class="section-head reveal">
+
+            <div class="eyebrow">
+                Your mentors
+            </div>
+
+            <h2 class="section-title">
+
+                Teachers who know
+
+                <span class="serif gold-text">
+                    how to teach.
+                </span>
+
+            </h2>
+
+            <p class="section-description">
+
+                Strong teachers do more than finish a syllabus.
+                They explain difficult ideas clearly,
+                notice confusion early and make students
+                comfortable asking one more question.
+
+            </p>
+
+        </div>
+
+
+        <div class="faculty-grid">
+
+
+            <article class="faculty-card reveal">
+
+                <div class="faculty-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=900&q=88"
+                        alt="Faculty member"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="faculty-info">
+
+                    <h3>
+                        Dr. Neha Kapoor
+                    </h3>
+
+                    <span class="faculty-role">
+                        Physics · Academic Director
+                    </span>
+
+                    <p>
+                        Known for turning abstract concepts
+                        into simple visual explanations and
+                        structured problem-solving methods.
+                    </p>
+
+                    <div class="faculty-exp">
+                        11+ years teaching experience
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article
+                class="faculty-card reveal reveal-delay-1"
+            >
+
+                <div class="faculty-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=88"
+                        alt="Faculty member"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="faculty-info">
+
+                    <h3>
+                        Arjun Malhotra
+                    </h3>
+
+                    <span class="faculty-role">
+                        Mathematics · Senior Mentor
+                    </span>
+
+                    <p>
+                        Focuses on problem decomposition,
+                        speed-building and helping students
+                        understand the logic behind a solution.
+                    </p>
+
+                    <div class="faculty-exp">
+                        14+ years teaching experience
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article
+                class="faculty-card reveal reveal-delay-2"
+            >
+
+                <div class="faculty-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=88"
+                        alt="Faculty member"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="faculty-info">
+
+                    <h3>
+                        Meera Iyer
+                    </h3>
+
+                    <span class="faculty-role">
+                        Biology · Student Mentor
+                    </span>
+
+                    <p>
+                        Builds strong fundamentals while helping
+                        students turn revision into a consistent
+                        daily habit.
+                    </p>
+
+                    <div class="faculty-exp">
+                        9+ years teaching experience
+                    </div>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     DIFFERENCE
+========================================================= -->
+
+<section class="section difference">
+
+    <div class="container">
+
+
+        <div class="section-head reveal">
+
+            <div class="eyebrow">
+                Why Asteria
+            </div>
+
+            <h2 class="section-title">
+
+                Less noise.
+
+                <span class="serif gold-text">
+                    Better learning.
+                </span>
+
+            </h2>
+
+        </div>
+
+
+        <div class="difference-grid">
+
+
+            <div class="difference-card reveal">
+
+                <div class="difference-number">
+                    01
+                </div>
+
+                <div class="difference-icon">
+                    ◈
+                </div>
+
+                <h3>
+                    Small focused batches
+                </h3>
+
+                <p>
+                    More room for questions,
+                    feedback and individual attention.
+                </p>
+
+            </div>
+
+
+            <div
+                class="difference-card reveal reveal-delay-1"
+            >
+
+                <div class="difference-number">
+                    02
+                </div>
+
+                <div class="difference-icon">
+                    ↺
+                </div>
+
+                <h3>
+                    Regular assessments
+                </h3>
+
+                <p>
+                    Frequent checkpoints help students
+                    understand where they actually stand.
+                </p>
+
+            </div>
+
+
+            <div
+                class="difference-card reveal reveal-delay-2"
+            >
+
+                <div class="difference-number">
+                    03
+                </div>
+
+                <div class="difference-icon">
+                    ◎
+                </div>
+
+                <h3>
+                    Personal mentoring
+                </h3>
+
+                <p>
+                    Study planning and targeted guidance
+                    beyond the classroom.
+                </p>
+
+            </div>
+
+
+            <div
+                class="difference-card reveal reveal-delay-3"
+            >
+
+                <div class="difference-number">
+                    04
+                </div>
+
+                <div class="difference-icon">
+                    ◐
+                </div>
+
+                <h3>
+                    Parent communication
+                </h3>
+
+                <p>
+                    Clear progress conversations without
+                    overwhelming families with noise.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     TESTIMONIALS
+========================================================= -->
+
+<section
+    class="section testimonials"
+>
+
+    <div class="container">
+
+
+        <div class="section-head reveal">
+
+            <div class="eyebrow">
+                Student stories
+            </div>
+
+            <h2 class="section-title">
+
+                What the journey
+
+                <span class="serif gold-text">
+                    feels like.
+                </span>
+
+            </h2>
+
+        </div>
+
+
+        <div class="testimonial-shell reveal">
+
+
+            <div
+                class="testimonial-slide active"
+                data-slide="0"
+            >
+
+                <div class="quote-mark">
+                    “
+                </div>
+
+                <div class="testimonial-text">
+
+                    I stopped being scared of difficult
+                    questions. My teachers taught me how
+                    to break them down instead of giving
+                    up when I did not know the first step.
+
+                </div>
+
+
+                <div class="testimonial-person">
+
+                    <div class="testimonial-avatar">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80"
+                            alt="Student"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Sana Verma
+                        </strong>
+
+                        <span>
+                            Senior Secondary Programme · Class of 2026
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="testimonial-slide"
+                data-slide="1"
+            >
+
+                <div class="quote-mark">
+                    “
+                </div>
+
+                <div class="testimonial-text">
+
+                    The biggest difference was consistency.
+                    I finally had a weekly plan and someone
+                    checking whether I was actually following it.
+
+                </div>
+
+
+                <div class="testimonial-person">
+
+                    <div class="testimonial-avatar">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80"
+                            alt="Student"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Aditya Sen
+                        </strong>
+
+                        <span>
+                            Competitive Preparation · Class of 2026
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="testimonial-slide"
+                data-slide="2"
+            >
+
+                <div class="quote-mark">
+                    “
+                </div>
+
+                <div class="testimonial-text">
+
+                    I used to memorise everything.
+                    The classes helped me understand why
+                    the answer worked, and that changed
+                    how I prepared at home.
+
+                </div>
+
+
+                <div class="testimonial-person">
+
+                    <div class="testimonial-avatar">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=150&q=80"
+                            alt="Student"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Nandini Joshi
+                        </strong>
+
+                        <span>
+                            Foundation Programme · Class of 2026
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="slider-controls">
+
+                <button
+                    class="slider-btn"
+                    id="prevTestimonial"
+                    aria-label="Previous testimonial"
+                >
+                    ←
+                </button>
+
+                <button
+                    class="slider-btn"
+                    id="nextTestimonial"
+                    aria-label="Next testimonial"
+                >
+                    →
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     ADMISSIONS
+========================================================= -->
+
+<section
+    class="section admissions"
+    id="admissions"
+>
+
+    <div class="container admission-grid">
+
+
+        <div class="reveal-left">
+
+            <div class="eyebrow">
+                Admissions
+            </div>
+
+
+            <h2 class="section-title">
+
+                Let's find the
+
+                <span class="serif gold-text">
+                    right program.
+                </span>
+
+            </h2>
+
+
+            <p class="section-description">
+
+                Tell us a little about the student.
+                Our counsellor can help you understand
+                suitable batches, schedules and next steps.
+
+            </p>
+
+
+            <div
+                style="
+                    margin-top:32px;
+                    display:flex;
+                    align-items:center;
+                    gap:12px;
+                    color:rgba(255,255,255,.44);
+                    font-size:11px;
+                "
+            >
+
+                <span
+                    style="
+                        width:7px;
+                        height:7px;
+                        border-radius:50%;
+                        background:#45b779;
+                        box-shadow:0 0 0 5px rgba(69,183,121,.10);
+                    "
+                ></span>
+
+                Counselling is free · No obligation
+
+            </div>
+
+        </div>
+
+
+        <form
+            class="admission-form reveal-right"
+            id="admissionForm"
+        >
+
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+                    <label for="studentName">
+                        Student name
+                    </label>
+
+                    <input
+                        class="form-control"
+                        id="studentName"
+                        type="text"
+                        placeholder="Enter name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone number
+                    </label>
+
+                    <input
+                        class="form-control"
+                        id="phone"
+                        type="tel"
+                        placeholder="10-digit number"
+                        pattern="[0-9]{10}"
+                        required
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+                    <label for="grade">
+                        Current class
+                    </label>
+
+                    <select
+                        class="form-control"
+                        id="grade"
+                        required
+                    >
+
+                        <option value="">
+                            Select class
+                        </option>
+
+                        <option>
+                            Class 8
+                        </option>
+
+                        <option>
+                            Class 9
+                        </option>
+
+                        <option>
+                            Class 10
+                        </option>
+
+                        <option>
+                            Class 11
+                        </option>
+
+                        <option>
+                            Class 12
+                        </option>
+
+                        <option>
+                            Dropper / Repeater
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="program">
+                        Interested in
+                    </label>
+
+                    <select
+                        class="form-control"
+                        id="program"
+                        required
+                    >
+
+                        <option value="">
+                            Choose programme
+                        </option>
+
+                        <option>
+                            Foundation
+                        </option>
+
+                        <option>
+                            Senior Secondary
+                        </option>
+
+                        <option>
+                            Competitive Preparation
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="message">
+                    Message
+                </label>
+
+                <textarea
+                    class="form-control"
+                    id="message"
+                    placeholder="Tell us what you are preparing for..."
+                ></textarea>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn btn-primary form-submit"
+            >
+
+                Request a Counselling Call
+
+                <span class="btn-arrow">
+                    ↗
+                </span>
+
+            </button>
+
+
+            <div class="form-note">
+
+                Your details stay private and are used only
+                for the requested counselling conversation.
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     FAQ
+========================================================= -->
+
+<section class="section faq">
+
+    <div class="container">
+
+
+        <div class="section-head reveal">
+
+            <div class="eyebrow">
+                Questions, answered
+            </div>
+
+            <h2 class="section-title">
+
+                Before you
+
+                <span class="serif gold-text">
+                    visit us.
+                </span>
+
+            </h2>
+
+        </div>
+
+
+        <div class="faq-grid">
+
+
+            <div class="faq-item open reveal">
+
+                <button
+                    class="faq-question"
+                    type="button"
+                >
+
+                    <span>
+                        Can we attend a demo class?
+                    </span>
+
+                    <span class="faq-plus">
+                        +
+                    </span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        Yes. Demo or orientation sessions
+                        can be offered subject to batch
+                        availability. Use the counselling form
+                        above to request the next suitable slot.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="faq-item reveal">
+
+                <button
+                    class="faq-question"
+                    type="button"
+                >
+
+                    <span>
+                        How are batches structured?
+                    </span>
+
+                    <span class="faq-plus">
+                        +
+                    </span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        Batch structure depends on the programme
+                        and student level. A typical week combines
+                        concept classes, guided practice,
+                        assessments and doubt-solving.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="faq-item reveal">
+
+                <button
+                    class="faq-question"
+                    type="button"
+                >
+
+                    <span>
+                        Do you provide regular assessments?
+                    </span>
+
+                    <span class="faq-plus">
+                        +
+                    </span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        Yes. Assessment frequency should be
+                        customised to the programme. Test results
+                        can be used to identify topics requiring
+                        additional practice or revision.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="faq-item reveal">
+
+                <button
+                    class="faq-question"
+                    type="button"
+                >
+
+                    <span>
+                        How can parents track progress?
+                    </span>
+
+                    <span class="faq-plus">
+                        +
+                    </span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        Parents can receive periodic progress
+                        updates covering attendance, assessment
+                        performance and areas that need additional
+                        attention.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="faq-item reveal">
+
+                <button
+                    class="faq-question"
+                    type="button"
+                >
+
+                    <span>
+                        How do I know which programme is right?
+                    </span>
+
+                    <span class="faq-plus">
+                        +
+                    </span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        Start with the counselling form.
+                        The appropriate programme should depend
+                        on class level, academic foundation,
+                        goals, available time and the student's
+                        current preparation.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     CONTACT
+========================================================= -->
+
+<section
+    class="contact"
+    id="contact"
+>
+
+    <div class="container contact-grid">
+
+
+        <div class="contact-card dark reveal-left">
+
+            <div class="eyebrow">
+                Visit Asteria
+            </div>
+
+            <h3 style="margin-top:14px;">
+                Come see the classroom
+                before you decide.
+            </h3>
+
+            <p>
+                Meet our academic team, understand the
+                program structure and see how our learning
+                environment feels in person.
+            </p>
+
+
+            <div class="contact-details">
+
+
+                <div class="contact-detail">
+
+                    <div class="contact-detail-icon">
+                        ⌖
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Campus
+                        </span>
+
+                        <strong>
+                            C-Scheme, Jaipur, Rajasthan
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-detail">
+
+                    <div class="contact-detail-icon">
+                        ☎
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Call
+                        </span>
+
+                        <strong>
+                            +91 98765 43210
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-detail">
+
+                    <div class="contact-detail-icon">
+                        @
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Email
+                        </span>
+
+                        <strong>
+                            hello@asteriaacademy.in
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="contact-hours">
+
+                <span>
+                    Mon–Sat
+                </span>
+
+                <strong>
+                    8:00 AM — 8:00 PM
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="contact-card reveal-right">
+
+            <div class="eyebrow">
+                Quick route
+            </div>
+
+            <h3 style="margin-top:14px;">
+                Need an answer now?
+            </h3>
+
+            <p>
+                Call the centre or start a WhatsApp
+                conversation with our counselling team.
+            </p>
+
+
+            <div
+                style="
+                    margin-top:28px;
+                    display:grid;
+                    gap:10px;
+                "
+            >
+
+                <a
+                    href="tel:+919876543210"
+                    class="btn"
+                    style="
+                        width:100%;
+                        background:var(--ink);
+                        color:white;
+                    "
+                >
+
+                    Call the Academy
+
+                    <span class="btn-arrow">
+                        ↗
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="https://wa.me/919876543210?text=Hi%20Asteria%20Academy%2C%20I%20would%20like%20to%20know%20more%20about%20your%20programs."
+                    target="_blank"
+                    rel="noopener"
+                    class="btn"
+                    style="
+                        width:100%;
+                        border:1px solid #d8d0c2;
+                        background:transparent;
+                        color:var(--ink);
+                    "
+                >
+
+                    WhatsApp Counsellor
+
+                    <span class="btn-arrow">
+                        ↗
+                    </span>
+
+                </a>
+
+            </div>
+
+
+            <p
+                style="
+                    margin-top:26px;
+                    color:#9a9b98;
+                    font-size:9px;
+                "
+            >
+
+                Replace the sample phone number,
+                address and email with the real
+                institute details.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    <div class="container">
+
+
+        <div class="footer-top">
+
+
+            <div class="footer-brand">
+
+                <a href="#home" class="brand">
+
+                    <div class="brand-symbol">
+                        <span></span>
+                    </div>
+
+                    <div class="brand-copy">
+
+                        <strong>
+                            ASTERIA
+                        </strong>
+
+                        <small>
+                            ACADEMY
+                        </small>
+
+                    </div>
+
+                </a>
+
+
+                <p>
+
+                    A premium coaching experience built around
+                    clarity, mentorship, consistent practice
+                    and student confidence.
+
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <div class="footer-heading">
+                    Explore
+                </div>
+
+                <div class="footer-links">
+
+                    <a href="#about">
+                        About
+                    </a>
+
+                    <a href="#courses">
+                        Programs
+                    </a>
+
+                    <a href="#results">
+                        Results
+                    </a>
+
+                    <a href="#faculty">
+                        Faculty
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <div class="footer-heading">
+                    Support
+                </div>
+
+                <div class="footer-links">
+
+                    <a href="#admissions">
+                        Admissions
+                    </a>
+
+                    <a href="#contact">
+                        Contact
+                    </a>
+
+                    <a href="#contact">
+                        Visit Campus
+                    </a>
+
+                    <a href="#home">
+                        Back to top
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <div class="footer-heading">
+                    Connect
+                </div>
+
+                <div class="footer-links">
+
+                    <a href="#">
+                        Instagram
+                    </a>
+
+                    <a href="#">
+                        YouTube
+                    </a>
+
+                    <a href="#">
+                        Facebook
+                    </a>
+
+                    <a href="mailto:hello@asteriaacademy.in">
+                        Email us
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>
+                © 2026 Asteria Academy. Sample project.
+            </span>
+
+            <span>
+                Designed with purpose.
+            </span>
+
+        </div>
+
+
+    </div>
+
+</footer>
+
+
+
+<!-- =========================================================
+     WHATSAPP
+========================================================= -->
+
+<a
+    href="https://wa.me/919876543210?text=Hi%20Asteria%20Academy%2C%20I%20would%20like%20to%20know%20more%20about%20your%20programs."
+    target="_blank"
+    rel="noopener"
+    class="whatsapp"
+    aria-label="Chat on WhatsApp"
+    title="Chat on WhatsApp"
+>
+    ☎
+</a>
+
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div
+    class="toast"
+    id="toast"
+    role="status"
+>
+    <strong>
+        Request received
+    </strong>
+
+    <p>
+        Thank you. We will contact you shortly.
+    </p>
+</div>
+
+
+
+<script>
+
+/* =========================================================
+   PRELOADER
+========================================================= */
+
+window.addEventListener("load", () => {
+
+    const preloader =
+        document.getElementById("preloader");
+
+    setTimeout(() => {
+
+        preloader.classList.add("hide");
+
+    }, 550);
+
+});
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+const navbar =
+    document.getElementById("navbar");
+
+function updateNavbar() {
+
+    if (window.scrollY > 40) {
+
+        navbar.classList.add("scrolled");
+
+    } else {
+
+        navbar.classList.remove("scrolled");
+
+    }
+
+}
+
+window.addEventListener(
+    "scroll",
+    updateNavbar,
+    { passive: true }
+);
+
+updateNavbar();
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+const menuToggle =
+    document.getElementById("menuToggle");
+
+const navLinks =
+    document.getElementById("navLinks");
+
+const navItems =
+    navLinks.querySelectorAll("a");
+
+function closeMenu() {
+
+    navLinks.classList.remove("open");
+
+    menuToggle.classList.remove("open");
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+    document.body.classList.remove(
+        "menu-open"
+    );
+
+}
+
+menuToggle.addEventListener(
+    "click",
+    () => {
+
+        const open =
+            navLinks.classList.toggle(
+                "open"
+            );
+
+        menuToggle.classList.toggle(
+            "open",
+            open
+        );
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            open ? "true" : "false"
+        );
+
+        document.body.classList.toggle(
+            "menu-open",
+            open
+        );
+
+    }
+);
+
+navItems.forEach(link => {
+
+    link.addEventListener(
+        "click",
+        closeMenu
+    );
+
+});
+
+
+/* =========================================================
+   ACTIVE NAVIGATION
+========================================================= */
+
+const sections =
+    document.querySelectorAll(
+        "section[id]"
+    );
+
+const navAnchors =
+    document.querySelectorAll(
+        ".nav-links a:not(.nav-action)"
+    );
+
+const activeObserver =
+    new IntersectionObserver(
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (!entry.isIntersecting)
+                    return;
+
+                const id =
+                    entry.target.getAttribute(
+                        "id"
+                    );
+
+                navAnchors.forEach(anchor => {
+
+                    anchor.classList.toggle(
+                        "active",
+                        anchor.getAttribute(
+                            "href"
+                        ) === `#${id}`
+                    );
+
+                });
+
+            });
+
+        },
+        {
+            rootMargin:
+                "-30% 0px -55% 0px"
+        }
+    );
+
+sections.forEach(section => {
+
+    activeObserver.observe(section);
+
+});
+
+
+/* =========================================================
+   REPEATING SCROLL REVEAL
+   ========================================================= */
+
+/*
+   IMPORTANT:
+
+   We DO NOT call:
+
+       revealObserver.unobserve(...)
+
+   Instead, we remove the "visible"
+   class whenever the element leaves the
+   viewport.
+
+   Therefore:
+
+       scroll down
+           ↓
+       animation plays
+
+       scroll up
+           ↓
+       animation resets
+
+       scroll down again
+           ↓
+       animation plays again
+*/
+
+const revealElements =
+    document.querySelectorAll(
+        ".reveal, .reveal-scale, .reveal-left, .reveal-right"
+    );
+
+const revealObserver =
+    new IntersectionObserver(
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    /*
+                       Element entered viewport.
+                       Start animation.
+                    */
+
+                    entry.target.classList.add(
+                        "visible"
+                    );
+
+                } else {
+
+                    /*
+                       Element left viewport.
+                       Reset animation.
+
+                       When user scrolls back,
+                       IntersectionObserver will
+                       trigger again.
+                    */
+
+                    entry.target.classList.remove(
+                        "visible"
+                    );
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12,
+
+            rootMargin:
+                "0px 0px -40px 0px"
+        }
+    );
+
+
+revealElements.forEach(element => {
+
+    revealObserver.observe(element);
+
+});
+
+
+/* =========================================================
+   COUNTERS
+========================================================= */
+
+const counters =
+    document.querySelectorAll(".counter");
+
+function animateCounter(element) {
+
+    const target =
+        Number(
+            element.dataset.target
+        );
+
+    const duration = 1500;
+
+    const startTime =
+        performance.now();
+
+    function tick(now) {
+
+        const progress =
+            Math.min(
+                (now - startTime) /
+                duration,
+                1
+            );
+
+        const eased =
+            1 -
+            Math.pow(
+                1 - progress,
+                4
+            );
+
+        const current =
+            Math.floor(
+                target * eased
+            );
+
+        const suffix =
+            element
+                .querySelector("span")
+                ?.outerHTML || "";
+
+        element.innerHTML =
+            current.toLocaleString(
+                "en-IN"
+            ) + suffix;
+
+        if (progress < 1) {
+
+            requestAnimationFrame(tick);
+
+        }
+
+    }
+
+    requestAnimationFrame(tick);
+
+}
+
+
+/*
+   Counter observer also resets the value
+   when it leaves the viewport.
+
+   This means the number-count animation
+   can run again when scrolling back.
+*/
+
+const counterObserver =
+    new IntersectionObserver(
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    animateCounter(
+                        entry.target
+                    );
+
+                } else {
+
+                    const suffix =
+                        entry.target
+                            .querySelector("span")
+                            ?.outerHTML || "";
+
+                    entry.target.innerHTML =
+                        "0" + suffix;
+
+                }
+
+            });
+
+        },
+        {
+            threshold: .7
+        }
+    );
+
+counters.forEach(counter => {
+
+    counterObserver.observe(counter);
+
+});
+
+
+/* =========================================================
+   HERO PARALLAX
+========================================================= */
+
+const hero =
+    document.querySelector(".hero");
+
+let ticking = false;
+
+window.addEventListener(
+    "scroll",
+    () => {
+
+        if (ticking)
+            return;
+
+        requestAnimationFrame(() => {
+
+            if (
+                window.innerWidth > 800
+            ) {
+
+                const movement =
+                    Math.min(
+                        window.scrollY * .12,
+                        90
+                    );
+
+                hero.style.backgroundPosition =
+                    `center ${movement}px`;
+
+            }
+
+            ticking = false;
+
+        });
+
+        ticking = true;
+
+    },
+    { passive: true }
+);
+
+
+/* =========================================================
+   TESTIMONIAL SLIDER
+========================================================= */
+
+const slides =
+    document.querySelectorAll(
+        ".testimonial-slide"
+    );
+
+const prevBtn =
+    document.getElementById(
+        "prevTestimonial"
+    );
+
+const nextBtn =
+    document.getElementById(
+        "nextTestimonial"
+    );
+
+let currentSlide = 0;
+
+function showSlide(index) {
+
+    currentSlide =
+        (index + slides.length) %
+        slides.length;
+
+    slides.forEach(
+        (slide, i) => {
+
+            slide.classList.toggle(
+                "active",
+                i === currentSlide
+            );
+
+        }
+    );
+
+}
+
+prevBtn.addEventListener(
+    "click",
+    () => {
+
+        showSlide(
+            currentSlide - 1
+        );
+
+    }
+);
+
+nextBtn.addEventListener(
+    "click",
+    () => {
+
+        showSlide(
+            currentSlide + 1
+        );
+
+    }
+);
+
+let testimonialTimer =
+    setInterval(
+        () => {
+
+            showSlide(
+                currentSlide + 1
+            );
+
+        },
+        6500
+    );
+
+[prevBtn, nextBtn].forEach(
+    button => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                clearInterval(
+                    testimonialTimer
+                );
+
+                testimonialTimer =
+                    setInterval(
+                        () => {
+
+                            showSlide(
+                                currentSlide + 1
+                            );
+
+                        },
+                        6500
+                    );
+
+            }
+        );
+
+    }
+);
+
+
+/* =========================================================
+   FAQ
+========================================================= */
+
+const faqItems =
+    document.querySelectorAll(
+        ".faq-item"
+    );
+
+faqItems.forEach(item => {
+
+    const button =
+        item.querySelector(
+            ".faq-question"
+        );
+
+    const answer =
+        item.querySelector(
+            ".faq-answer"
+        );
+
+
+    if (
+        item.classList.contains("open")
+    ) {
+
+        answer.style.maxHeight =
+            answer.scrollHeight +
+            "px";
+
+    }
+
+
+    button.addEventListener(
+        "click",
+        () => {
+
+            const isOpen =
+                item.classList.contains(
+                    "open"
+                );
+
+
+            faqItems.forEach(
+                other => {
+
+                    other.classList.remove(
+                        "open"
+                    );
+
+                    other.querySelector(
+                        ".faq-answer"
+                    ).style.maxHeight =
+                        null;
+
+                }
+            );
+
+
+            if (!isOpen) {
+
+                item.classList.add(
+                    "open"
+                );
+
+                answer.style.maxHeight =
+                    answer.scrollHeight +
+                    "px";
+
+            }
+
+        }
+    );
+
+});
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+const admissionForm =
+    document.getElementById(
+        "admissionForm"
+    );
+
+const toast =
+    document.getElementById(
+        "toast"
+    );
+
+admissionForm.addEventListener(
+    "submit",
+    event => {
+
+        event.preventDefault();
+
+        const name =
+            document.getElementById(
+                "studentName"
+            ).value.trim();
+
+        const phone =
+            document.getElementById(
+                "phone"
+            ).value.trim();
+
+
+        if (
+            !name ||
+            !/^[0-9]{10}$/.test(phone)
+        ) {
+
+            showToast(
+                "Please check the details",
+                "Enter a valid name and 10-digit phone number."
+            );
+
+            return;
+
+        }
+
+
+        showToast(
+            "Request received",
+            `Thank you ${name}. Connect the form to your backend before launch.`
+        );
+
+
+        admissionForm.reset();
+
+    }
+);
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+function showToast(
+    title,
+    message
+) {
+
+    toast.innerHTML = `
+        <strong>${escapeHTML(title)}</strong>
+        <p>${escapeHTML(message)}</p>
+    `;
+
+    toast.classList.add(
+        "show"
+    );
+
+    clearTimeout(
+        window.toastTimer
+    );
+
+    window.toastTimer =
+        setTimeout(
+            () => {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            4200
+        );
+
+}
+
+
+/* =========================================================
+   HTML ESCAPING
+========================================================= */
+
+function escapeHTML(value) {
+
+    return String(value)
+        .replace(
+            /[&<>"']/g,
+            character => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[character]
+        );
+
+}
+
+
+/* =========================================================
+   MAGNETIC BUTTON EFFECT
+========================================================= */
+
+const magneticButtons =
+    document.querySelectorAll(
+        ".btn, .course-link"
+    );
+
+magneticButtons.forEach(
+    button => {
+
+
+        button.addEventListener(
+            "mousemove",
+            event => {
+
+                if (
+                    window.innerWidth < 800
+                )
+                    return;
+
+
+                const rect =
+                    button.getBoundingClientRect();
+
+
+                const x =
+                    event.clientX -
+                    rect.left -
+                    rect.width / 2;
+
+
+                const y =
+                    event.clientY -
+                    rect.top -
+                    rect.height / 2;
+
+
+                button.style.transform =
+                    `translate(
+                        ${x * .12}px,
+                        ${y * .12}px
+                    )`;
+
+            }
+        );
+
+
+        button.addEventListener(
+            "mouseleave",
+            () => {
+
+                button.style.transform = "";
+
+            }
+        );
+
+    }
+);
+
+
+/* =========================================================
+   RESIZE
+========================================================= */
+
+window.addEventListener(
+    "resize",
+    () => {
+
+        if (
+            window.innerWidth > 800
+        ) {
+
+            closeMenu();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
+```
